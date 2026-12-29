@@ -1,0 +1,4 @@
+# BankShield synthetic threat-intel sample (documentation IPs only, RFC 5737)
+203.0.113.7 # synthetic credential-stuffing source
+198.51.100.0/24 # synthetic botnet range
+192.0.2.55 # synthetic mule-infrastructure IP

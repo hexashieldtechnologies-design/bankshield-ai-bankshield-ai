@@ -1,0 +1,47 @@
+# bankshield-ai — Render deployment (Phase 3 Upgrade / v0.7.0)
+# Defensive prototype, synthetic data only. Set secrets in the Render
+# dashboard (Environment tab) — never commit real values here.
+services:
+  - type: web
+    name: bankshield-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      # SQLite on Render free tier is ephemeral (resets on redeploy).
+      # For persistence use a Render disk or Postgres/Redis add-ons.
+      - key: BANKSHIELD_DB
+        value: /tmp/bankshield.db
+      - key: BANKSHIELD_VELOCITY_BACKEND
+        value: sqlite
+      - key: BANKSHIELD_RATE_LIMIT_PER_MIN
+        value: "300"
+      # Set these in the Render dashboard; sync:false = prompt, not stored here.
+      - key: BANKSHIELD_API_KEY
+        sync: false
+      - key: BANKSHIELD_VIEWER_API_KEY
+        sync: false
+      - key: BANKSHIELD_ANALYST_API_KEY
+        sync: false
+      - key: BANKSHIELD_ADMIN_API_KEY
+        sync: false
+      - key: BANKSHIELD_WEBHOOK_URL
+        sync: false
+      - key: BANKSHIELD_WEBHOOK_SECRET
+        sync: false
+      - key: BANKSHIELD_ENCRYPTION_KEY
+        sync: false
+      - key: BANKSHIELD_MFA_PEPPER
+        sync: false
+      - key: BANKSHIELD_SESSION_SECRET
+        sync: false
+      - key: BANKSHIELD_WAF_ENABLED
+        value: "true"
+      - key: BANKSHIELD_WAF_MODE
+        value: block
+      # Optional Redis velocity backend (requires `pip install redis`):
+      # BANKSHIELD_VELOCITY_BACKEND=redis, BANKSHIELD_REDIS_URL=redis://...

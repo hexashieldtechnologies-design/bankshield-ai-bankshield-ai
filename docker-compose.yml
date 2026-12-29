@@ -1,0 +1,14 @@
+services:
+  bankshield:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Set a real key in your shell/.env before exposing anywhere.
+      # Empty = local demo mode (admin auth disabled, /health reports it).
+      BANKSHIELD_API_KEY: "${BANKSHIELD_API_KEY:-}"
+      BANKSHIELD_RATE_LIMIT_PER_MIN: "300"
+    volumes:
+      - bankshield-data:/app/data
+volumes:
+  bankshield-data:

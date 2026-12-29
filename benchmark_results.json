@@ -1,0 +1,19 @@
+{
+  "transactions_scored": 2000,
+  "elapsed_seconds": 0.347,
+  "throughput_tps": 5770.0,
+  "txn_latency_ms": {
+    "avg": 0.169,
+    "p50": 0.164,
+    "p95": 0.21,
+    "p99": 0.251,
+    "max": 0.758
+  },
+  "login_latency_ms_avg": 0.003,
+  "decisions": {
+    "ALLOW": 2000
+  },
+  "data": "synthetic only",
+  "warmup": "200 accounts pre-warmed (anomaly model fit excluded)",
+  "note": "Single-process prototype benchmark; production needs load testing on target infrastructure."
+}
